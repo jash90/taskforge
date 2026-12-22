@@ -2,7 +2,7 @@
 
 ## Project-Specific Overrides
 
-- **Data:** Dexie (local database). There is no NestJS, Prisma or TanStack Query here; ignore rules below that assume them.
+- **Data:** Dexie (local database). There is no NestJS, Prisma or TanStack Query here; ignore rules below and in `AGENTS.md` that assume them.
 - **UI:** web app packaged for desktop and mobile, not React Native. React Hook Form and Zod are not installed.
 
 ---
@@ -151,13 +151,6 @@ UI never calls services directly. Services never import React or hooks.
 
 ---
 
-## 4. Libraries — Canonical Choices
-
-> Pick ONE library per category. Use these defaults unless project has a
-> documented reason to differ.
-
----
-
 ## 5. API Conventions (NestJS / REST)
 
 ### Date & Timezone
@@ -249,7 +242,7 @@ styling, or behavior changes across the entire app.
 
 - **Validate at boundaries only.** User input (HTTP body, URL params),
   external API responses, webhook payloads. Don't validate internal code.
-- **Zod everywhere at the boundary.** Not just "most of the time".
+- **Validate at every boundary**, not just most of the time. Zod is not installed: ask before you add it.
 
 ### OWASP Top 10
 
@@ -261,6 +254,15 @@ styling, or behavior changes across the entire app.
 - **Rate limiting:** Every public endpoint.
 - **Logging:** Never log passwords, full tokens, PII. Hash sensitive values
   before logging.
+
+---
+
+## 15. Accessibility
+
+- **Labels on all form fields.** `<label htmlFor>` or `aria-label`.
+- **Keyboard navigation:** focus trap in modals, Escape closes.
+- **Color contrast:** WCAG AA minimum (4.5:1 for text).
+- **Screen readers:** semantic HTML (`<nav>`, `<main>`, `<article>`).
 
 ---
 
@@ -277,7 +279,7 @@ If you find a convention that contradicts the actual codebase, do **one** of:
 **Never silently follow the doc if the codebase shows the opposite pattern
 at scale.** The codebase is the ground truth; the doc is the intent.
 
-## Rules kept from trimmed sections
+## Additional rules
 
 - Components accepting `onPress`, `onChange`, etc. MUST call them consistently — don't silently swallow events.
 - **Show errors to the user** (toast or dialog). Do NOT silently fail.
